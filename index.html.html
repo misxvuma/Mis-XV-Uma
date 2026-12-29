@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV · Uma Ailin Perez</title>
+
+    <!-- Etiquetas para que al compartir por WhatsApp se vea una vista previa linda -->
+    <meta property="og:title" content="Te invito a celebrar Mis XV · Uma">
+    <meta property="og:description" content="Viernes 12 de marzo de 2027 · Salón Vilanova · De 21:00 a 06:00 hs.">
+    <meta property="og:type" content="website">
+
+    <!-- Tipografías de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           VARIABLES DE COLOR Y TIPOGRAFÍA (Paleta mármol cálido y dorado champagne)
+           ========================================================================== */
+        :root {
+            --color-crema: #efe7de;          /* Fondo principal */
+            --color-blanco-frio: #edf2f5;    /* Tarjetas y secciones contrastantes */
+            --color-bronce: #8e623b;         /* Títulos, botones, texto destacado */
+            --color-bronce-oscuro: #5c3e23;  /* Textos pequeños para mejor lectura */
+            --color-dorado: #bd956a;         /* Acentos, números, bordes, íconos */
+            --color-topo: #c3b19b;           /* Divisores sutiles, sombras, subtítulos */
+
+            --fuente-manuscrita: 'Great Vibes', cursive;
+            --fuente-titulos: 'Cormorant Garamond', serif;
+            --fuente-texto: 'Montserrat', sans-serif;
+
+            --radio-tarjeta: 18px;
+            --radio-boton: 50px;
+            --sombra-suave: 0 10px 30px rgba(142, 98, 59, 0.08);
+            --transicion: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ==========================================================================
+           ESTILOS GENERALES Y RESET
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--fuente-texto);
+            color: var(--color-bronce-oscuro);
+            background-color: #e4d8ca; /* Fondo exterior sutil en computadora */
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Contenedor principal (pensado para celular y centrado en computadora) */
+        .invitacion-wrapper {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            background-color: var(--color-crema);
+            background-image: 
+                radial-gradient(ellipse at 15% 10%, rgba(255, 255, 255, 0.65) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 30%, rgba(189, 149, 106, 0.14) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 60%, rgba(237, 242, 245, 0.5) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 85%, rgba(195, 177, 155, 0.22) 0%, transparent 55%),
+                linear-gradient(125deg, transparent 30%, rgba(189, 149, 106, 0.06) 45%, transparent 52%);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 50px rgba(92, 62, 35, 0.12);
+            overflow: hidden;
+        }
+
+        /* ==========================================================================
+           ELEMENTOS REUTILIZABLES (Botones, divisores, títulos, íconos)
+           ========================================================================== */
+        section {
+            padding: 64px 24px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .seccion-clara {
+            background-color: rgba(237, 242, 245, 0.85);
+            backdrop-filter: blur(4px);
+            border-top: 1px solid rgba(195, 177, 155, 0.35);
+            border-bottom: 1px solid rgba(195, 177, 155, 0.35);
+        }
+
+        .icono-seccion {
+            width: 44px;
+            height: 44px;
+            color: var(--color-dorado);
+            margin: 0 auto 14px;
+            display: block;
+        }
+
+        .titulo-seccion {
+            font-family: var(--fuente-titulos);
+            font-size: 2.3rem;
+            font-weight: 600;
+            color: var(--color-bronce);
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .subtitulo-seccion {
+            font-size: 0.92rem;
+            font-weight: 400;
+            color: var(--color-bronce-oscuro);
+            max-width: 400px;
+            margin: 0 auto 24px;
+        }
+
+        .divisor-dorado {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px auto 26px;
+            max-width: 220px;
+        }
+
+        .divisor-dorado::before,
+        .divisor-dorado::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-dorado), transparent);
+        }
+
+        .divisor-rombo {
+            width: 7px;
+            height: 7px;
+            background-color: var(--color-dorado);
+            transform: rotate(45deg);
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 28px;
+            font-family: var(--fuente-texto);
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: var(--radio-boton);
+            cursor: pointer;
+            transition: var(--transicion);
+            border: 1.5px solid transparent;
+            user-select: none;
+        }
+
+        .btn-primario {
+            background-color: var(--color-bronce);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(142, 98, 59, 0.25);
+        }
+
+        .btn-primario:hover,
+        .btn-primario:active {
+            background-color: var(--color-bronce-oscuro);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(92, 62, 35, 0.32);
+        }
+
+        .btn-secundario {
+            background-color: transparent;
+            color: var(--color-bronce);
+            border-color: var(--color-dorado);
+        }
+
+        .btn-secundario:hover,
+        .btn-secundario:active {
+            background-color: var(--color-dorado);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-chico {
+            padding: 7px 14px;
+            font-size: 0.72rem;
+            letter-spacing: 0.8px;
+        }
+
+        /* Tarjetas */
+        .tarjeta {
+            background-color: var(--color-blanco-frio);
+            border: 1px solid rgba(195, 177, 155, 0.5);
+            border-radius: var(--radio-tarjeta);
+            padding: 30px 22px;
+            box-shadow: var(--sombra-suave);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .tarjeta:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ==========================================================================
+           1. PORTADA (HERO)
+           ========================================================================== */
+        .hero {
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-svg-top,
+        .hero-svg-bottom {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-svg-top {
+            top: 0;
+            height: 220px;
+        }
+
+        .hero-svg-bottom {
+            bottom: 0;
+            height: 200px;
+        }
+
+        .hero-marco {
+            position: absolute;
+            inset: 18px;
+            border: 1px solid rgba(189, 149, 106, 0.45);
+            border-radius: 14px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-marco::after {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(189, 149, 106, 0.22);
+            border-radius: 10px;
+        }
+
+        .hero-contenido {
+            position: relative;
+            z-index: 2;
+            animation: aparecerSuave 1.2s ease-out forwards;
+        }
+
+        .hero-epigrafe {
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-bronce);
+            margin-bottom: 18px;
+        }
+
+        .hero-titulo {
+            font-family: var(--fuente-manuscrita);
+            font-size: clamp(4.2rem, 16vw, 5.8rem);
+            font-weight: 400;
+            color: var(--color-bronce);
+            line-height: 1;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 12px rgba(189, 149, 106, 0.25);
+        }
+
+        .hero-nombre {
+            font-family: var(--fuente-manuscrita);
+            font-size: clamp(2.8rem, 11vw, 3.8rem);
+            font-weight: 400;
+            color: var(--color-dorado);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .hero-fecha {
+            font-family: var(--fuente-titulos);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--color-bronce-oscuro);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .scroll-indicador {
+            position: absolute;
+            bottom: 34px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            color: var(--color-bronce);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.68rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            transition: var(--transicion);
+        }
+
+        .scroll-indicador:hover {
+            opacity: 1;
+            color: var(--color-dorado);
+        }
+
+        .scroll-flecha {
+            width: 24px;
+            height: 24px;
+            animation: flotarAbajo 2s infinite ease-in-out;
+        }
+
+        /* ==========================================================================
+           2. CUENTA REGRESIVA
+           ========================================================================== */
+        .contador-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 440px;
+            margin: 24px auto 0;
+        }
+
+        .contador-caja {
+            background-color: var(--color-crema);
+            border: 1px solid rgba(189, 149, 106, 0.45);
+            border-radius: 14px;
+            padding: 16px 6px;
+            box-shadow: 0 6px 16px rgba(142, 98, 59, 0.06);
+        }
+
+        .contador-numero {
+            font-family: var(--fuente-titulos);
+            font-size: clamp(2rem, 8vw, 2.7rem);
+            font-weight: 700;
+            color: var(--color-dorado);
+            line-height: 1;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .contador-etiqueta {
+            font-size: 0.68rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-bronce-oscuro);
+        }
+
+        .contador-finalizado {
+            font-family: var(--fuente-manuscrita);
+            font-size: 2.6rem;
+            color: var(--color-bronce);
+            margin-top: 16px;
+        }
+
+        /* ==========================================================================
+           3. CUÁNDO Y DÓNDE + MAPA
+           ========================================================================== */
+        .dato-destacado {
+            font-family: var(--fuente-titulos);
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--color-bronce);
+            margin-bottom: 6px;
+        }
+
+        .dato-detalle {
+            font-size: 0.92rem;
+            color: var(--color-bronce-oscuro);
+            margin-bottom: 18px;
+        }
+
+        .mapa-contenedor {
+            margin: 20px 0 22px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(189, 149, 106, 0.45);
+            background-color: var(--color-crema);
+        }
+
+        .mapa-contenedor iframe {
+            width: 100%;
+            height: 240px;
+            border: 0;
+            display: block;
+        }
+
+        /* ==========================================================================
+           4. CÓDIGO DE VESTIMENTA
+           ========================================================================== */
+        .dresscode-badge {
+            display: inline-block;
+            font-family: var(--fuente-titulos);
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: var(--color-bronce);
+            padding: 8px 28px;
+            border-top: 1px solid var(--color-dorado);
+            border-bottom: 1px solid var(--color-dorado);
+            margin: 8px 0 16px;
+            letter-spacing: 1px;
+        }
+
+        /* ==========================================================================
+           5. REGALOS (ACORDEÓN DE DATOS BANCARIOS)
+           ========================================================================== */
+        .datos-bancarios-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.4s ease, margin-top 0.4s ease;
+            opacity: 0;
+            margin-top: 0;
+        }
+
+        .datos-bancarios-wrapper.abierto {
+            max-height: 400px;
+            opacity: 1;
+            margin-top: 24px;
+        }
+
+        .datos-bancarios-card {
+            background-color: var(--color-blanco-frio);
+            border: 1px solid rgba(189, 149, 106, 0.5);
+            border-radius: var(--radio-tarjeta);
+            padding: 22px 20px;
+            text-align: left;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .dato-banco-fila {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(195, 177, 155, 0.35);
+        }
+
+        .dato-banco-fila:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .dato-banco-fila:first-child {
+            padding-top: 0;
+        }
+
+        .dato-banco-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-bronce);
+            font-weight: 600;
+            display: block;
+        }
+
+        .dato-banco-valor {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--color-bronce-oscuro);
+            word-break: break-all;
+        }
+
+        /* ==========================================================================
+           7. CONFIRMAR ASISTENCIA (FORMULARIO)
+           ========================================================================== */
+        .rsvp-form {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .campo-grupo {
+            margin-bottom: 16px;
+        }
+
+        .campo-grupo label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--color-bronce);
+            margin-bottom: 6px;
+            padding-left: 4px;
+        }
+
+        .campo-input {
+            width: 100%;
+            padding: 13px 16px;
+            font-family: var(--fuente-texto);
+            font-size: 0.9rem;
+            color: var(--color-bronce-oscuro);
+            background-color: var(--color-blanco-frio);
+            border: 1.5px solid rgba(195, 177, 155, 0.65);
+            border-radius: 12px;
+            outline: none;
+            transition: var(--transicion);
+        }
+
+        .campo-input::placeholder {
+            color: #9e8e7c;
+        }
+
+        .campo-input:focus {
+            border-color: var(--color-dorado);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(189, 149, 106, 0.18);
+        }
+
+        .rsvp-form .btn {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        /* ==========================================================================
+           8. PIE DE PÁGINA (FOOTER)
+           ========================================================================== */
+        footer {
+            padding: 46px 24px 52px;
+            text-align: center;
+            background-color: var(--color-bronce);
+            color: var(--color-crema);
+            position: relative;
+        }
+
+        .footer-frase {
+            font-family: var(--fuente-manuscrita);
+            font-size: 2.3rem;
+            font-weight: 400;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .footer-detalle {
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        /* ==========================================================================
+           NOTIFICACIÓN FLOTANTE (TOAST)
+           ========================================================================== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--color-bronce-oscuro);
+            color: var(--color-crema);
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+            border: 1px solid var(--color-dorado);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.35s ease;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* ==========================================================================
+           ANIMACIONES AL HACER SCROLL
+           ========================================================================== */
+        .revelar {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+        }
+
+        .revelar.activo {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes aparecerSuave {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes flotarAbajo {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        /* ==========================================================================
+           AJUSTES PARA PANTALLAS MÁS GRANDES (TABLET / PC)
+           ========================================================================== */
+        @media (min-width: 600px) {
+            body {
+                padding: 24px 16px;
+            }
+
+            .invitacion-wrapper {
+                border-radius: 24px;
+            }
+
+            section {
+                padding: 72px 40px;
+            }
+
+            .contador-grid {
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="invitacion-wrapper">
+
+        <!-- ====================================================================
+             1. PORTADA (HERO)
+             ==================================================================== -->
+        <header class="hero" id="inicio">
+            <svg class="hero-svg-top" viewBox="0 0 500 200" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,110 C120,170 240,30 380,95 C440,120 480,90 500,75 L500,0 L0,0 Z" fill="#edf2f5" fill-opacity="0.55"/>
+                <path d="M0,85 C140,140 260,10 400,75 C450,98 480,75 500,60" fill="none" stroke="#bd956a" stroke-width="1.2" stroke-opacity="0.5"/>
+                <path d="M0,125 C110,185 250,55 390,110 C445,130 475,110 500,95" fill="none" stroke="#c3b19b" stroke-width="0.9" stroke-opacity="0.45"/>
+            </svg>
+
+            <div class="hero-marco" aria-hidden="true"></div>
+
+            <div class="hero-contenido">
+                <p class="hero-epigrafe">Te invito a celebrar</p>
+                <h1 class="hero-titulo">Mis XV</h1>
+                <p class="hero-nombre" id="nombre-cumple">Uma Ailin Perez</p>
+
+                <div class="divisor-dorado" aria-hidden="true">
+                    <span class="divisor-rombo"></span>
+                </div>
+
+                <p class="hero-fecha">Viernes 12 de Marzo · 2027</p>
+            </div>
+
+            <a href="#cuenta-regresiva" class="scroll-indicador" aria-label="Bajar a ver la invitación">
+                <span>Deslizá</span>
+                <svg class="scroll-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </a>
+
+            <svg class="hero-svg-bottom" viewBox="0 0 500 200" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,110 C130,50 270,175 410,105 C455,82 480,100 500,115 L500,200 L0,200 Z" fill="#c3b19b" fill-opacity="0.18"/>
+                <path d="M0,130 C140,70 280,185 420,120 C460,102 485,115 500,128" fill="none" stroke="#bd956a" stroke-width="1.1" stroke-opacity="0.45"/>
+            </svg>
+        </header>
+
+        <!-- ====================================================================
+             2. CUENTA REGRESIVA
+             ==================================================================== -->
+        <section id="cuenta-regresiva" class="seccion-clara">
+            <div class="revelar">
+                <h2 class="titulo-seccion">Falta muy poco</h2>
+                <div class="divisor-dorado" aria-hidden="true">
+                    <span class="divisor-rombo"></span>
+                </div>
+
+                <div class="contador-grid" id="contador-grid">
+                    <div class="contador-caja">
+                        <span class="contador-numero" id="dias">00</span>
+                        <span class="contador-etiqueta">Días</span>
+                    </div>
+                    <div class="contador-caja">
+                        <span class="contador-numero" id="horas">00</span>
+                        <span class="contador-etiqueta">Horas</span>
+                    </div>
+                    <div class="contador-caja">
+                        <span class="contador-numero" id="minutos">00</span>
+                        <span class="contador-etiqueta">Minutos</span>
+                    </div>
+                    <div class="contador-caja">
+                        <span class="contador-numero" id="segundos">00</span>
+                        <span class="contador-etiqueta">Segundos</span>
+                    </div>
+                </div>
+
+                <p class="contador-finalizado" id="contador-mensaje" style="display: none;">
+                    ¡Llegó el gran día!
+                </p>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             3. CUÁNDO Y DÓNDE
+             ==================================================================== -->
+        <section id="cuando-y-donde">
+            <div class="revelar">
+                <!-- Tarjeta Cuándo -->
+                <div class="tarjeta">
+                    <svg class="icono-seccion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <h2 class="titulo-seccion">Cuándo</h2>
+                    <p class="dato-destacado">Viernes 12 de marzo de 2027</p>
+                    <p class="dato-detalle">De 21:00 a 06:00 hs</p>
+
+                    <a id="btn-calendario" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secundario">
+                        Agendar en Google Calendar
+                    </a>
+                </div>
+
+                <!-- Tarjeta Dónde -->
+                <div class="tarjeta">
+                    <svg class="icono-seccion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <h2 class="titulo-seccion">Dónde</h2>
+                    <p class="dato-destacado">Salón Vilanova</p>
+                    <p class="dato-detalle" id="texto-direccion"></p>
+
+                    <!-- Mapa de Google Maps -->
+                    <div class="mapa-contenedor">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3280.361908474761!2d-58.502487924454215!3d-34.69605067292164!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcced17b81f2d7%3A0x64507f8bf63dd193!2sVila%20Nova%20Recepciones!5e0!3m2!1ses-419!2sar!4v1798570612208!5m2!1ses-419!2sar" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Ubicación Salón Vilanova"></iframe>
+                    </div>
+
+                    <button type="button" id="btn-como-llegar" class="btn btn-primario">
+                        Cómo llegar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             4. CÓDIGO DE VESTIMENTA
+             ==================================================================== -->
+        <section id="vestimenta" class="seccion-clara">
+            <div class="revelar">
+                <svg class="icono-seccion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 6a2 2 0 1 0-2-2"></path>
+                    <path d="M12 6v2"></path>
+                    <path d="M12 8l8.5 6.2a1.5 1.5 0 0 1-.9 2.8H4.4a1.5 1.5 0 0 1-.9-2.8L12 8z"></path>
+                </svg>
+                <h2 class="titulo-seccion">Código de vestimenta</h2>
+                <div class="dresscode-badge">Elegante Sport</div>
+                <p class="subtitulo-seccion" style="margin-bottom: 0;">
+                    Vení cómodo/a y con ganas de disfrutar toda la noche.
+                </p>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             5. REGALOS
+             ==================================================================== -->
+        <section id="regalos">
+            <div class="revelar">
+                <svg class="icono-seccion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                    <rect x="2" y="7" width="20" height="5"></rect>
+                    <line x1="12" y1="22" x2="12" y2="7"></line>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                </svg>
+                <h2 class="titulo-seccion">Regalos</h2>
+                <p class="subtitulo-seccion">
+                    Tu presencia es el mejor regalo, pero si querés hacerme un presente podés hacerlo acá:
+                </p>
+
+                <button type="button" id="btn-toggle-banco" class="btn btn-secundario" aria-expanded="false">
+                    Ver datos bancarios
+                </button>
+
+                <div class="datos-bancarios-wrapper" id="datos-bancarios">
+                    <div class="datos-bancarios-card">
+                        <div class="dato-banco-fila">
+                            <div>
+                                <span class="dato-banco-label">Alias</span>
+                                <span class="dato-banco-valor" id="valor-alias"></span>
+                            </div>
+                            <button type="button" class="btn btn-primario btn-chico" id="btn-copiar-alias">
+                                Copiar
+                            </button>
+                        </div>
+
+                        <div class="dato-banco-fila">
+                            <div>
+                                <span class="dato-banco-label">CVU</span>
+                                <span class="dato-banco-valor" id="valor-cvu"></span>
+                            </div>
+                            <button type="button" class="btn btn-secundario btn-chico" id="btn-copiar-cvu">
+                                Copiar
+                            </button>
+                        </div>
+
+                        <div class="dato-banco-fila">
+                            <div>
+                                <span class="dato-banco-label">Titular</span>
+                                <span class="dato-banco-valor" id="valor-titular"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             6. FOTOS DE RECUERDO
+             ==================================================================== -->
+        <section id="fotos" class="seccion-clara">
+            <div class="revelar">
+                <svg class="icono-seccion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <h2 class="titulo-seccion">¡Compartí tus fotos!</h2>
+                <p class="subtitulo-seccion">
+                    Subí las fotos y videos que te saques durante la fiesta así me quedan todos esos recuerdos para siempre.
+                </p>
+
+                <a href="https://photos.app.goo.gl/8rVYrcsSZxAnjZCs6" id="btn-album" target="_blank" rel="noopener noreferrer" class="btn btn-secundario">
+                    Ir al álbum de fotos
+                </a>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             7. CONFIRMAR ASISTENCIA
+             ==================================================================== -->
+        <section id="confirmar">
+            <div class="revelar">
+                <h2 class="titulo-seccion">Confirmá tu asistencia</h2>
+                <p class="subtitulo-seccion">
+                    Por favor, confirmame antes del <strong id="texto-fecha-limite"></strong>.
+                </p>
+
+                <form class="rsvp-form" id="form-rsvp">
+                    <div class="campo-grupo">
+                        <label for="input-nombre">Nombre y apellido</label>
+                        <input type="text" id="input-nombre" class="campo-input" placeholder="Ej: Sofía González" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primario">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.984S17.547 2 12.031 2zm5.813 14.109c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.328-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .453-.078.703.531.266.641.891 2.188.969 2.344.078.156.125.344.031.547-.094.203-.141.328-.297.516-.156.172-.313.391-.453.531-.156.141-.313.313-.141.609.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.141.281.094 1.75.828 2.047.984.297.141.5.219.578.344.078.125.078.719-.172 1.422z"/>
+                        </svg>
+                        Confirmar por WhatsApp
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             8. PIE DE PÁGINA (FOOTER)
+             ==================================================================== -->
+        <footer>
+            <p class="footer-frase">¡Te espero para festejar!</p>
+            <p class="footer-detalle">12 · 03 · 2027 · Salón Vilanova</p>
+        </footer>
+
+    </main>
+
+    <!-- Notificación flotante (Toast) -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ========================================================================
+         JAVASCRIPT
+         ======================================================================== -->
+    <script>
+        /* ======================================================================
+           CONFIGURACIÓN PRINCIPAL (Editá solamente los valores entre comillas)
+           ====================================================================== */
+        const CONFIG = {
+            // Nombre de la cumpleañera
+            nombre: "Uma Ailin Perez",
+
+            // Dirección exacta del salón  <-- COMPLETÁ ESTO
+            direccion: "Domingo Millan 371, Villa Madero, Provincia de Buenos Aires",
+
+            // Link de Google Maps para el botón "Cómo llegar" (si querés, reemplazalo por el link corto maps.app.goo.gl)
+            linkMapa: "https://www.google.com/maps/dir/?api=1&destination=-34.69605067292164,-58.502487924454215",
+
+            // Datos bancarios
+            alias: "umiapz.mp",
+            cvu: "0000003100019132661766",
+            titular: "Uma Ailin Perez",
+
+            // Número de WhatsApp con código de país (sin +, sin espacios ni guiones)
+            whatsapp: "5491168870573",
+
+            // Link del álbum de Google Fotos
+            linkAlbum: "https://photos.app.goo.gl/8rVYrcsSZxAnjZCs6",
+
+            // Fecha límite para confirmar asistencia (ej: "20 de febrero")  <-- COMPLETÁ ESTO
+            fechaLimite: "20 de Febrero"
+        };
+
+        /* ======================================================================
+           CARGAR DATOS DE CONFIG EN LA PÁGINA
+           ====================================================================== */
+        function inicializarDatos() {
+            document.getElementById("nombre-cumple").textContent = CONFIG.nombre;
+            document.getElementById("texto-direccion").textContent = CONFIG.direccion;
+            document.getElementById("valor-alias").textContent = CONFIG.alias;
+            document.getElementById("valor-cvu").textContent = CONFIG.cvu;
+            document.getElementById("valor-titular").textContent = CONFIG.titular;
+            document.getElementById("texto-fecha-limite").textContent = CONFIG.fechaLimite;
+
+            if (CONFIG.linkAlbum && CONFIG.linkAlbum.trim() !== "") {
+                document.getElementById("btn-album").href = CONFIG.linkAlbum;
+            }
+
+            if (CONFIG.nombre && !CONFIG.nombre.includes("[")) {
+                document.title = `Mis XV · ${CONFIG.nombre}`;
+            }
+
+            // Enlace de Google Calendar (horario en UTC: 2027-03-13 00:00Z a 09:00Z)
+            const tituloEvento = CONFIG.nombre.includes("[") ? "Mis XV" : `Mis XV - ${CONFIG.nombre}`;
+            const ubicacion = CONFIG.direccion.includes("[")
+                ? "Salón Vilanova"
+                : `Salón Vilanova, ${CONFIG.direccion}`;
+            const detalles = "¡Te espero para festejar toda la noche! Código de vestimenta: Elegante Sport.";
+
+            const urlCalendar =
+                "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+                `&text=${encodeURIComponent(tituloEvento)}` +
+                "&dates=20270313T000000Z/20270313T090000Z" +
+                `&location=${encodeURIComponent(ubicacion)}` +
+                `&details=${encodeURIComponent(detalles)}`;
+
+            document.getElementById("btn-calendario").href = urlCalendar;
+        }
+
+        /* ======================================================================
+           NOTIFICACIÓN FLOTANTE (TOAST)
+           ====================================================================== */
+        let toastTimer;
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById("toast");
+            toast.textContent = mensaje;
+            toast.classList.add("visible");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("visible");
+            }, 3000);
+        }
+
+        /* ======================================================================
+           CUENTA REGRESIVA (12 de marzo de 2027 a las 21:00 hs, hora Argentina)
+           ====================================================================== */
+        function iniciarCuentaRegresiva() {
+            const fechaEvento = new Date("2027-03-12T21:00:00-03:00").getTime();
+
+            const elDias = document.getElementById("dias");
+            const elHoras = document.getElementById("horas");
+            const elMinutos = document.getElementById("minutos");
+            const elSegundos = document.getElementById("segundos");
+            const grid = document.getElementById("contador-grid");
+            const mensajeFinal = document.getElementById("contador-mensaje");
+
+            function actualizar() {
+                const ahora = new Date().getTime();
+                const diferencia = fechaEvento - ahora;
+
+                if (diferencia <= 0) {
+                    grid.style.display = "none";
+                    mensajeFinal.style.display = "block";
+                    return;
+                }
+
+                const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+                const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+                elDias.textContent = String(dias).padStart(2, "0");
+                elHoras.textContent = String(horas).padStart(2, "0");
+                elMinutos.textContent = String(minutos).padStart(2, "0");
+                elSegundos.textContent = String(segundos).padStart(2, "0");
+            }
+
+            actualizar();
+            setInterval(actualizar, 1000);
+        }
+
+        /* ======================================================================
+           COPIAR AL PORTAPAPELES (Con método de respaldo para máxima compatibilidad)
+           ====================================================================== */
+        function copiarTexto(texto, mensajeExito) {
+            if (!texto || texto.includes("[")) {
+                mostrarToast("Este dato todavía falta completar.");
+                return;
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(texto)
+                    .then(() => mostrarToast(mensajeExito))
+                    .catch(() => copiarConRespaldo(texto, mensajeExito));
+            } else {
+                copiarConRespaldo(texto, mensajeExito);
+            }
+        }
+
+        function copiarConRespaldo(texto, mensajeExito) {
+            const area = document.createElement("textarea");
+            area.value = texto;
+            area.style.position = "fixed";
+            area.style.left = "-9999px";
+            document.body.appendChild(area);
+            area.focus();
+            area.select();
+
+            try {
+                document.execCommand("copy");
+                mostrarToast(mensajeExito);
+            } catch (err) {
+                mostrarToast("No se pudo copiar automáticamente.");
+            }
+
+            document.body.removeChild(area);
+        }
+
+        /* ======================================================================
+           EVENTOS DE BOTONES Y FORMULARIO
+           ====================================================================== */
+        function configurarEventos() {
+            // Botón "Cómo llegar"
+            document.getElementById("btn-como-llegar").addEventListener("click", () => {
+                if (CONFIG.linkMapa && CONFIG.linkMapa.trim() !== "") {
+                    window.open(CONFIG.linkMapa, "_blank", "noopener,noreferrer");
+                } else {
+                    mostrarToast("El link del mapa todavía está pendiente.");
+                }
+            });
+
+            // Desplegar datos bancarios
+            const btnToggleBanco = document.getElementById("btn-toggle-banco");
+            const panelBanco = document.getElementById("datos-bancarios");
+
+            btnToggleBanco.addEventListener("click", () => {
+                const estaAbierto = panelBanco.classList.toggle("abierto");
+                btnToggleBanco.setAttribute("aria-expanded", estaAbierto);
+                btnToggleBanco.textContent = estaAbierto ? "Ocultar datos bancarios" : "Ver datos bancarios";
+            });
+
+            // Botones de copiar alias y CVU
+            document.getElementById("btn-copiar-alias").addEventListener("click", () => {
+                copiarTexto(CONFIG.alias, "¡Alias copiado!");
+            });
+
+            document.getElementById("btn-copiar-cvu").addEventListener("click", () => {
+                copiarTexto(CONFIG.cvu, "¡CVU copiado!");
+            });
+
+            // Formulario de confirmación por WhatsApp
+            document.getElementById("form-rsvp").addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const nombreInvitado = document.getElementById("input-nombre").value.trim();
+
+                if (!nombreInvitado) {
+                    mostrarToast("Por favor, escribí tu nombre y apellido.");
+                    return;
+                }
+
+                const mensaje = `¡Hola! Soy ${nombreInvitado} y confirmo mi asistencia a los XV el 12 de marzo.`;
+
+                if (CONFIG.whatsapp && CONFIG.whatsapp.trim() !== "") {
+                    const urlWhatsApp = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+                    window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
+                } else {
+                    mostrarToast(`Vista previa (falta cargar tu número): "${mensaje}"`);
+                }
+            });
+        }
+
+        /* ======================================================================
+           ANIMACIÓN SUAVE AL HACER SCROLL (IntersectionObserver)
+           ====================================================================== */
+        function iniciarAnimacionesScroll() {
+            const elementos = document.querySelectorAll(".revelar");
+
+            if (!("IntersectionObserver" in window)) {
+                elementos.forEach((el) => el.classList.add("activo"));
+                return;
+            }
+
+            const observador = new IntersectionObserver((entradas) => {
+                entradas.forEach((entrada) => {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add("activo");
+                        observador.unobserve(entrada.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            elementos.forEach((el) => observador.observe(el));
+        }
+
+        /* ======================================================================
+           ARRANCAR TODO CUANDO CARGA LA PÁGINA
+           ====================================================================== */
+        window.addEventListener("DOMContentLoaded", () => {
+            inicializarDatos();
+            iniciarCuentaRegresiva();
+            configurarEventos();
+            iniciarAnimacionesScroll();
+        });
+    </script>
+</body>
+</html>
